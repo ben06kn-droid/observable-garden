@@ -27,6 +27,8 @@ the answer.
   ETFs, and issued one certificate, on a long history of industry portfolios, whose lower bound
   held on the six years that followed. It is evidence that the gate works, not a source of
   trading signals.
+- **Phase 2, Eucalyptus (in progress, private):** a frontier agent searches with no restrictions,
+  and the gate certifies whatever it finds. See [Phase 2](#phase-2-eucalyptus-in-progress-private).
 - **[`research/`](research/README.md)** holds every pre-registration, run and result behind the
   claims.
 
@@ -191,27 +193,59 @@ are the registered version 2.
   Those are for independent members, the worst case. Correlated members act like fewer, and
   `quixote run` prints the bar measured on your panel.
 
+## Phase 2: Eucalyptus (in progress, private)
+
+Phase 1 asked what the record of a search must contain for its winner to be judged correctly.
+Phase 2 removes every restriction on the searcher. A frontier language-model agent explores a
+masked panel freely, writes and runs its own code, and freezes a protocol. The gate then certifies
+or refuses what it found, and a sealed holdout grades it once. The work is in a private
+repository for now.
+
+**What it is built from**
+- **The process null for an unconstrained agent:** the real session is ranked against the same
+  agent, run end to end on sign-flip twins of the raw panel.
+- **A noise-blind harness:** what the agent learns about the panel is metered as an information
+  budget in bits, so its whole search can be replayed on the twins at a fraction of the cost.
+- **Two certificates per session:** one for the strategy the agent submits, and one for the family
+  of variants it declares as a single idea.
+- **A frozen protocol and a sealed holdout:** a US market window kept closed through development
+  and graded once.
+- **A re-run test for any pipeline:** tuned machine-learning pipelines (Bayesian hyperparameter
+  optimisation, purged cross-validation) are certified by re-running the whole pipeline on null
+  copies.
+- **Registered, reproducible agent runs:** pinned model, version and settings, every call and reply
+  logged, resumable at any point, and every expectation written down before the first call.
+
+**Where it is going**
+- **Exact theory for scripted search:** a test that re-runs the script rather than the agent.
+- **A library of logged null runs,** reused wherever a stored run can stand in for a fresh twin.
+- **Paper II** adds a fourth row to Table 2 of the first paper: the agent with no record
+  restrictions at all.
+- **A graph track** (in design): an event-driven financial knowledge graph whose edges are kept
+  only when they beat the same edge in a shadow graph run on the twins.
+
 ## What has been validated, and what has not
 
-- **The direction of the error** under adaptive search is a limit result. It is proved for large
-  samples and one common pair score, which requires equal volatilities and correlations. With
-  finite samples it is measured, not proved.
-- **Other scoring rules.** Outside weighted sums of features the asymmetry is measured, but no
-  size is established and nothing is proved.
-- **The process bootstrap** is covered in theory for rules that depend on the ranking of Sharpe
-  ratios. For correlation-based anchoring with equal correlations the argument is a sketch; with
-  unequal correlations it is open.
-- **The number of trials is held fixed** in the theory. The 1,500-trial grid and the
-  82,240-strategy class are supported by simulation, not by the theorem.
-- **Block correlation and unequal volatilities** have not been tested.
-- **Stopping-rule replay**, the null Quixote certifies with, had error rates at or below nominal
-  on the searchers tested. Exactness is not claimed and nothing is proved.
-- **The simulation evidence** is scripted searchers and synthetic returns.
-- **On real data** the gate refused on French industries 2010-2019, on Binance perpetuals and on
-  liquid ETFs 2015-2024. It issued one certificate, on French industries 1926-1989 under the
-  recency-weighted statistic, and that certificate's lower bound held on 1990-1995. That is
-  evidence for the gate, not for a tradable signal.
-- **Whatever a searcher considers without evaluating is never logged,** at any level of record.
+**Phase 1**
+- **Direction of the error:** proved in the large-sample limit for one pair score (equal
+  volatilities and correlations). Elsewhere, and in finite samples, it is measured, not proved.
+- **Process bootstrap:** covered for rules that rank Sharpe ratios; a sketch for correlation
+  anchoring with equal correlations, and open with unequal ones.
+- **Scale:** the theory holds the number of trials fixed. The 1,500-trial grid and the
+  82,240-strategy class rest on simulation. Block correlation and unequal volatilities are
+  untested.
+- **Stopping-rule replay** held at or below nominal on every searcher tested; exactness is not
+  claimed.
+- **Real data:** refusals on French industries 2010-2019, Binance perpetuals and liquid ETFs
+  2015-2024. One certificate, on French industries 1926-1989, whose lower bound held on 1990-1995.
+- **Candidates a searcher considers without evaluating** are never logged, at any level of record.
+
+**Phase 2** (private, in progress)
+- **Its machinery** (twins, the noise-blind filter, both certificates, the re-run test, replay
+  and resume) has passed pre-registered tests against scripted searchers, at scale on cloud
+  machines, with null rates within sampling error of nominal.
+- **A frontier model runs through it end to end,** every call pinned and logged. On planted
+  panels the agent recovers the planted effect in most sessions.
 
 ## The research record
 
