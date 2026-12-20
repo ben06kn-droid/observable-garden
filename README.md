@@ -41,6 +41,40 @@ candidate sets under the DSR* (Knaster, 2026), on SSRN: https://papers.ssrn.com/
 - [`research/NOTE_MAP.md`](research/NOTE_MAP.md) traces each claim in the paper to its
   registration and result.
 
+## Phase 2: Eucalyptus (in progress, private)
+
+Phase 1 asked what the record of a search must contain for its winner to be judged correctly.
+Phase 2 removes every restriction on the searcher. A frontier language-model agent explores a
+masked panel freely, writes and runs its own code, and freezes a protocol. The gate then certifies
+or refuses what it found, and a sealed holdout grades it once. The work is in a private
+repository for now.
+
+**What it is built from**
+- **The process null for an unconstrained agent:** the real session is ranked against the same
+  agent, run end to end on sign-flip twins of the raw panel.
+- **A noise-blind harness:** what the agent learns about the panel is metered as an information
+  budget in bits, so its whole search can be replayed on the twins at a fraction of the cost.
+- **Two certificates per session:** one for the strategy the agent submits, and one for the family
+  of variants it declares as a single idea.
+- **A frozen protocol and a sealed holdout:** a US market window kept closed through development
+  and graded once.
+- **A re-run test for any pipeline:** tuned machine-learning pipelines (Bayesian hyperparameter
+  optimisation, purged cross-validation) are certified by re-running the whole pipeline on null
+  copies.
+- **Registered, reproducible agent runs:** pinned model, version and settings, every call and reply
+  logged, resumable at any point, and every expectation written down before the first call.
+
+**Where it is going**
+- **Exact theory for scripted search:** a test that re-runs the script rather than the agent.
+- **A library of logged null runs,** reused wherever a stored run can stand in for a fresh twin.
+- **Paper II** adds a fourth row to Table 2 of the first paper: the agent with no record
+  restrictions at all.
+- **A graph track** (in design): an event-driven financial knowledge graph whose edges are kept
+  only when they beat the same edge in a shadow graph run on the twins.
+
+Everything below is Phase 1, apart from Phase 2's entry under what has been validated: what Phase 1
+found, the gate it built, and how to run that gate on your own agent's search.
+
 ## What it found
 
 A search is adaptive when what is tried next depends on what was previously seen.
@@ -192,37 +226,6 @@ are the registered version 2.
 
   Those are for independent members, the worst case. Correlated members act like fewer, and
   `quixote run` prints the bar measured on your panel.
-
-## Phase 2: Eucalyptus (in progress, private)
-
-Phase 1 asked what the record of a search must contain for its winner to be judged correctly.
-Phase 2 removes every restriction on the searcher. A frontier language-model agent explores a
-masked panel freely, writes and runs its own code, and freezes a protocol. The gate then certifies
-or refuses what it found, and a sealed holdout grades it once. The work is in a private
-repository for now.
-
-**What it is built from**
-- **The process null for an unconstrained agent:** the real session is ranked against the same
-  agent, run end to end on sign-flip twins of the raw panel.
-- **A noise-blind harness:** what the agent learns about the panel is metered as an information
-  budget in bits, so its whole search can be replayed on the twins at a fraction of the cost.
-- **Two certificates per session:** one for the strategy the agent submits, and one for the family
-  of variants it declares as a single idea.
-- **A frozen protocol and a sealed holdout:** a US market window kept closed through development
-  and graded once.
-- **A re-run test for any pipeline:** tuned machine-learning pipelines (Bayesian hyperparameter
-  optimisation, purged cross-validation) are certified by re-running the whole pipeline on null
-  copies.
-- **Registered, reproducible agent runs:** pinned model, version and settings, every call and reply
-  logged, resumable at any point, and every expectation written down before the first call.
-
-**Where it is going**
-- **Exact theory for scripted search:** a test that re-runs the script rather than the agent.
-- **A library of logged null runs,** reused wherever a stored run can stand in for a fresh twin.
-- **Paper II** adds a fourth row to Table 2 of the first paper: the agent with no record
-  restrictions at all.
-- **A graph track** (in design): an event-driven financial knowledge graph whose edges are kept
-  only when they beat the same edge in a shadow graph run on the twins.
 
 ## What has been validated, and what has not
 
