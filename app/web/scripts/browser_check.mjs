@@ -694,9 +694,9 @@ try {
     await go("/");
     await evaluate(`document.querySelector('[data-section="home"] a[href="/eucalyptus.html"]').click(); true`);
     one.eucalyptus_section = { arrived: await settledAt(`Math.abs(scrollY - ${secTop("eucalyptus")}) < 2 && location.pathname === "/eucalyptus.html"`, 6000),
-      ...(await evaluate(`(() => { const e = document.querySelector('[data-section="eucalyptus"]'); return { theme: e.dataset.theme, text: [...e.querySelectorAll('.euc-label, .euc-title')].map((x) => x.textContent).join(' | '),
+      ...(await evaluate(`(() => { const e = document.querySelector('[data-section="eucalyptus"]'); return { theme: e.dataset.theme, text: [...e.querySelectorAll('.euc-title, .euc-text')].map((x) => x.textContent.replace(/\\s+/g, ' ').trim()).join(' | '),
         canvases: e.querySelectorAll('canvas').length, footer: !!e.querySelector('.foot'), sancho_footer: !!document.querySelector('[data-section="sancho"] .foot'), current: document.querySelector('.menu-panel a[aria-current]')?.textContent }; })()`)) };
-    one.eucalyptus_section.ok = one.eucalyptus_section.arrived && one.eucalyptus_section.theme === "eucalyptus" && one.eucalyptus_section.text === "Eucalyptus | Coming soon"
+    one.eucalyptus_section.ok = one.eucalyptus_section.arrived && one.eucalyptus_section.theme === "eucalyptus" && one.eucalyptus_section.text.startsWith("Eucalyptus | In development. Eucalyptus tests what an AI agent finds")
       && one.eucalyptus_section.canvases === 0 && one.eucalyptus_section.footer && !one.eucalyptus_section.sancho_footer && one.eucalyptus_section.current === "Eucalyptus";
   }
   // home's paper, clear of anything another section leaves over it (2026-11-21: the docs contents' cloud, static at

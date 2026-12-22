@@ -1,5 +1,5 @@
-// The Eucalyptus section of the one-page site (src/onepage/eucalyptus.html; eucalyptus.html opens on it): "Coming
-// soon" on a lime ground, the menu and the footer in its colours (src/styles/eucalyptus.css), and Sancho's cursor tail,
+// The Eucalyptus section of the one-page site (src/onepage/eucalyptus.html; eucalyptus.html opens on it): the name
+// and one paragraph on a lime ground, the menu and the footer in its colours (src/styles/eucalyptus.css), and Sancho's cursor tail,
 // one to one (src/trace.ts), drawn in the section's backdrop, never behind the text or the footer.
 import "../common";              // the shared stylesheet first, so the theme wins ties
 import "../styles/eucalyptus.css";
@@ -12,9 +12,8 @@ const backdrop = document.querySelector<HTMLElement>('.backdrop[data-for="eucaly
 if (root && backdrop) {
   const box = (e: Element | null) => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
   const trace = new Trace(backdrop, { reduce: reduceMotion, small: () => phone.matches,
-    // the text it keeps clear of: the label and the title together, and the footer
-    text: () => { const l = box(root.querySelector(".euc-label")), t = box(root.querySelector(".euc-title")), f = box(root.querySelector(".foot"));
-      const head = l && t ? { x: Math.min(l.x, t.x), y: l.y, w: Math.max(l.x + l.w, t.x + t.w) - Math.min(l.x, t.x), h: t.y + t.h - l.y } : null;
-      return [head, f].filter((b): b is NonNullable<typeof b> => !!b); } });
+    // the text it keeps clear of: the title, the paragraph and the footer
+    text: () => [box(root.querySelector(".euc-title")), box(root.querySelector(".euc-text")), box(root.querySelector(".foot"))]
+      .filter((b): b is NonNullable<typeof b> => !!b) });
   onBackdrop("eucalyptus", (v) => trace.setActive(v));
 }
