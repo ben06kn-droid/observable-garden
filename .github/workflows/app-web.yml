@@ -31,12 +31,17 @@ jobs:
       - name: Install the package (the CLI side of the equivalence test)
         working-directory: .
         run: python -m pip install -e . pip-audit
+      # One exception, added 2026-12-22: CVE-2026-137940 in pillow, which has no fixed version yet. pillow
+      # comes in only through matplotlib (the research plotting scripts); app/web and the engine never load it.
+      # Remove this --ignore-vuln as soon as a fixed pillow release exists.
       - name: pip-audit
         working-directory: .
-        run: pip-audit --skip-editable
+        run: pip-audit --skip-editable --ignore-vuln CVE-2026-137940
       - run: npm ci
+      # npm audit at high, with dated exceptions for two advisories (added 2026-12-22: vite GHSA-p4f5-76q4-ffq7,
+      # ws GHSA-37g9-w4hg-h9qr); the list and each removal condition are in the script. Remove both on upgrading.
       - name: npm audit
-        run: npm audit --audit-level=high
+        run: node scripts/npm_audit_allow.mjs
       - name: Build, with every check
         run: npm run build
       - name: The overview trees are current
