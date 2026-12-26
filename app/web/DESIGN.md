@@ -414,7 +414,7 @@ class table's size) have their room from the start, so its arrival never moves t
   - the demo: its idle state, a run's stages, the tree and the bed, the verdict, inside the run by click and Enter,
     the tail inside a run, Escape (and under reduced motion: the finished tree, nothing running);
   - out to the demo (from run) and to Contact (from the menu on home) and Back: the page kept, on its section
-    (`out_and_back`); home's Eucalyptus line
+    (`out_and_back`); home's last line opens Pressure Points' repository in a new tab (`home_release_line`); the menu's Eucalyptus link
     scrolls to the last section, which holds its two lines and the footer, in its theme, with no canvas
     (`eucalyptus_section`);
   - home's paper clear (`home_paper`, 2026-11-21): with home's own drawing hidden for the shot, 35 points across the
@@ -452,9 +452,9 @@ session restyles its own theme; the docs tokens set here are interim.
   ticks on the edges and the centre line. The copy (2026-11-18): under the title, "Did the
   agent find an edge, or just search long enough?"; one paragraph (what a search's best backtest is and what
   Quixote does); one line of links ("Run it on your own search, read the docs, or read the paper."); then one larger
-  paragraph in the body face at 1.25 times the body size (2026-12-22; the one line before it was 1.5 times), "In development: **Eucalyptus**. The same
-  question, for AI agents that write and run their own code: is the result real, or just the luckiest of everything
-  the agent tried?", the whole paragraph a link to `eucalyptus.html` (2.25 body-em below the copy; 1.4 on a
+  paragraph in the body face at 1.25 times the body size (2026-12-22; the one line before it was 1.5 times), "Released: **Pressure Points**, the same
+  question for AI agents that write and run their own code." (2026-12-26; it had been the Eucalyptus teaser), the whole paragraph a link to
+  github.com/ben06kn-droid/pressure-points in a new tab (2.25 body-em below the copy; 1.4 on a
   phone). Nothing is written under the ground line. The paragraph and the links line are in `--paper-text`
   (#2d2e24, 11.1:1), darker than the muted tone, under the headline's ink. Home has no link to the demo. All the copy has arrived within a second;
   the cue to the run page starts at the fold. Below 813 px the same parts stack: headline, reading, grove,
@@ -676,8 +676,9 @@ session restyles its own theme; the docs tokens set here are interim.
   2026-11-18): the one page's last section, at `/eucalyptus.html`. Its own theme, a lime ground (#C4F042) with ink
   #14210A. The name "Eucalyptus" large in the title face (Bricolage 800 at `--t-hero`) on the grid's left edge, and
   one paragraph lower on the screen, left-aligned, in the body face at `--t-lead` (2026-12-22; it replaced the words
-  "Coming soon" and the small mono label above them); the menu (the pill in the ground) and the site's footer in the same
-  colours; one full screen. Home's last line and the menu scroll to it in place. Sancho's cursor tail, one to one
+  "Coming soon" and the small mono label above them; since 2026-12-26 three sentences on Pressure Points from its README,
+  linking its GitHub repository and its PyPI page in new tabs); the menu (the pill in the ground) and the site's footer in the same
+  colours; one full screen. The menu scrolls to it in place. Sancho's cursor tail, one to one
   (`src/trace.ts`: the same fluid, the same glossy trace and Sancho's own colours, #f2d7a6 / #14070a / #b5391c),
   drawn in its backdrop over the lime, fading out before the title, the paragraph and the footer; on the lime its pale highlight
   is close to the ground, so it reads mostly by its shade and rim. No tail on a phone or under reduced motion.
@@ -816,7 +817,7 @@ page's label and headline, the cue, the footer. The reading measure is `--measur
 | `--t-label` | `clamp(0.75rem, 0.9vw, 0.875rem)` | header links, captions, uppercase |
 | `--t-micro` | `0.6875rem` | mono labels, uppercase, tracked 0.14em |
 
-No bold except the home headline, the brand mark and the word "Eucalyptus" in home's last line (IBM Plex Sans 700,
+No bold except the home headline, the brand mark and the words "Pressure Points" in home's last line (IBM Plex Sans 700,
 loaded by `home.css` alone); emphasis is weight 500.
 
 **Motion tokens**: `--ease-travel` = `cubic-bezier(.35, 0, 0, 1)`, `--ease-ui` = `cubic-bezier(.4, 0, .1, 1)`,

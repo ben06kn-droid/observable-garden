@@ -689,14 +689,17 @@ try {
     const contact = await outAndBack("/", "home", '.menu-panel a[href="/contact.html"]', "/contact.html", true);
     one.out_and_back = { demo, contact, same_return: demo.back.arrived && demo.back.at_section && demo.back.page_kept,
       contact_same_return: contact.back.arrived && contact.back.at_section && contact.back.page_kept };
-    // Eucalyptus is the one page's last section: home's line scrolls to it in place, and it holds its two lines and
-    // the footer, in its theme, with no canvas
+    // Eucalyptus is the one page's last section: the menu's link scrolls to it in place, and it holds its two lines and
+    // the footer, in its theme, with no canvas; home's last line links to Pressure Points' repository, in a new tab
     await go("/");
-    await evaluate(`document.querySelector('[data-section="home"] a[href="/eucalyptus.html"]').click(); true`);
+    one.home_release_line = await evaluate(`(() => { const a = document.querySelector('[data-section="home"] .next a'); return { href: a?.href, target: a?.target, rel: a?.rel, text: a?.textContent.replace(/\\s+/g, ' ').trim() }; })()`);
+    one.home_release_line.ok = one.home_release_line.href === "https://github.com/ben06kn-droid/pressure-points" && one.home_release_line.target === "_blank"
+      && one.home_release_line.rel === "noopener noreferrer" && one.home_release_line.text.startsWith("Released: Pressure Points");
+    await evaluate(`document.querySelector('.menu-panel a[href="/eucalyptus.html"]').click(); true`);
     one.eucalyptus_section = { arrived: await settledAt(`Math.abs(scrollY - ${secTop("eucalyptus")}) < 2 && location.pathname === "/eucalyptus.html"`, 6000),
       ...(await evaluate(`(() => { const e = document.querySelector('[data-section="eucalyptus"]'); return { theme: e.dataset.theme, text: [...e.querySelectorAll('.euc-title, .euc-text')].map((x) => x.textContent.replace(/\\s+/g, ' ').trim()).join(' | '),
         canvases: e.querySelectorAll('canvas').length, footer: !!e.querySelector('.foot'), sancho_footer: !!document.querySelector('[data-section="sancho"] .foot'), current: document.querySelector('.menu-panel a[aria-current]')?.textContent }; })()`)) };
-    one.eucalyptus_section.ok = one.eucalyptus_section.arrived && one.eucalyptus_section.theme === "eucalyptus" && one.eucalyptus_section.text.startsWith("Eucalyptus | In development. Eucalyptus tests what an AI agent finds")
+    one.eucalyptus_section.ok = one.eucalyptus_section.arrived && one.eucalyptus_section.theme === "eucalyptus" && one.eucalyptus_section.text.startsWith("Eucalyptus | Released as Pressure Points, with its code on GitHub and its package on PyPI.")
       && one.eucalyptus_section.canvases === 0 && one.eucalyptus_section.footer && !one.eucalyptus_section.sancho_footer && one.eucalyptus_section.current === "Eucalyptus";
   }
   // home's paper, clear of anything another section leaves over it (2026-11-21: the docs contents' cloud, static at
